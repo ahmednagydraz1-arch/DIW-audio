@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منى — Mona</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -13,30 +14,52 @@
       background: #111;
       color: #f5f5f5;
       font-family: system-ui, -apple-system, sans-serif;
-      padding: 24px;
+      padding: 20px 16px;
     }
     .card {
       width: 100%;
-      max-width: 460px;
+      max-width: 540px;
       background: #1b1b1b;
       border: 1px solid #2d2d2d;
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px 20px;
       text-align: center;
     }
     h1 {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-size: 1.4rem;
       font-weight: 600;
     }
     .sub {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: #a8a8a8;
       font-size: 0.95rem;
       direction: ltr;
     }
     audio {
       width: 100%;
+      margin-bottom: 16px;
+    }
+    .transcript-wrap {
+      direction: ltr;
+      text-align: left;
+      background: #141414;
+      border: 1px solid #282828;
+      border-radius: 10px;
+      padding: 16px;
+      color: #e6e6e6;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      max-height: 58vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .transcript-wrap p {
+      margin: 0 0 14px;
+    }
+    .transcript-wrap p:last-child {
+      margin-bottom: 0;
     }
   </style>
 </head>
@@ -44,9 +67,26 @@
   <div class="card">
     <h1>منى</h1>
     <p class="sub">Mona</p>
+
     <audio id="player" controls preload="metadata">
       <source src="../Mona.mp3" type="audio/mpeg" />
     </audio>
+
+    <div class="transcript-wrap" lang="en">
+      <p>I’m Mona Magdy, from Alexandria.</p>
+
+      <p>Every day I see the sea while I’m running my errands. Sometimes, when I’m dropping my daughter off for errands, I stop in the parking lot of Sporting on the sea one of the rare places where you can stand on your own without any café, without anyone charging you for two chairs, and without anyone you have to negotiate with just to stand in peace.</p>
+
+      <p>Honestly, I consider myself one of the brave women in the sense that I can go out for a walk at any time, at any point in the year, and at any time of day. That’s not very common among women anymore, because you’ll usually face stares and a lot of harassment. There was a time when there was a rumor that someone might harass you, try to rob you, or something like that though once I had my daughter, I didn’t have that same courage anymore. Maybe it’s less now, or at certain times like during rush hour or if I have company, when you feel a bit safer. Still, as Egyptian women, we’re normal we try to carve out our path and get what we want.</p>
+
+      <p>It’s super obvious that something wrong is happening every year, or something unnatural, not normal. When we were kids, we didn’t hear about streets flooding, or streets shutting down, or kids not going to school because the streets were flooded. I couldn’t accept seeing the scenes happening now. Something unnatural is happening something is changing. There really is something going on, and we need to pay attention to it because every year it gets harder than before. It’s no longer possible for the rain to come without precautions, without suction trucks in the streets, without kids taking days off from school winter can’t just come and go in peace anymore.</p>
+
+      <p>I can’t really feel that there won’t be an Alexandria to live in, though I feel we’ll be living there, just not easily. I feel things are going to keep getting harder that people will start calculating their outings, calculating whether they’re afraid to go out; I’m afraid if there’s nothing urgent to go out for in the rain. When I was little, I used to wait for the rain so we could go out. Now, no I think, better to stay home, because I don’t feel completely safe like I used to, like "we’ll get soaked and catch a cold, whatever."</p>
+
+      <p>For example, around 2007 or 2008, something like that, my dad bought a house in Borg El Arab. When he was choosing, he picked a high spot because there was news that Alexandria might flood one day or be exposed to flooding, so he chose a high spot to be safer if that happened. For him, that was a kind of strategic future thinking. He didn’t leave the house to an engineer he sat personally with the builders, planning and organizing to achieve the highest level of safety.</p>
+
+      <p>But in my case, what am I going to do on my own when everyone else floods? Where am I going to get food from the supermarket, or how will I go to school, or how will I go to the doctor? If I stay safe on my own, that’s not safety at all.</p>
+    </div>
   </div>
 
   <script>
