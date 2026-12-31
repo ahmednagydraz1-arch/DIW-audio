@@ -1,21 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>لؤي</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لؤي — Loay</title>
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#f5f5f5;font-family:system-ui,sans-serif;padding:24px}
-    .card{width:min(420px,100%);text-align:center}
-    h1{font-size:1.25rem;margin:0 0 18px;font-weight:500}
-    audio{width:100%}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #111;
+      color: #f5f5f5;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: #1b1b1b;
+      border: 1px solid #2d2d2d;
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 16px;
+      color: #a8a8a8;
+      font-size: 0.95rem;
+      direction: ltr;
+    }
+    audio {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .transcript-wrap {
+      direction: ltr;
+      text-align: left;
+      background: #141414;
+      border: 1px solid #282828;
+      border-radius: 10px;
+      padding: 16px;
+      color: #e6e6e6;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      max-height: 58vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .transcript-wrap p {
+      margin: 0 0 14px;
+    }
+    .transcript-wrap p:last-child {
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>لؤي</h1>
-    <audio controls preload="metadata" src="../Loay.mp3"></audio>
+    <p class="sub">Loay</p>
+
+    <audio id="player" controls preload="metadata">
+      <source src="../Loay.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="transcript-wrap" lang="en">
+      <p>I'm Loay, a resident of the city well, up until six years ago. I'm 36 years old. The building I lived in, my late grandfather started building it in 1969. There was a beach right in front of us in Louran on the sea. It was a rocky beach.</p>
+
+      <p>In Alexandria, the beaches from Montaza all the way to Al-Manshiya, or up to El-Shatby, were sandy. Sandy in the sense that there was actually a beach, even if it was narrow, with sand you'd take off your shoes and walk on it. Louran was a rocky beach, which was a rare case. At certain times, when my mother wanted just the two of us to go down or me and my younger sister she’d take us to that beach to swim. It even had a shower; it was a rocky beach, sure, but it had a shower, back when those barriers didn't even exist. That’s why I was telling you earlier that the distortion that happened in Alexandria over the last ten years is just a continuation of the distortion that started before that, back in the nineties.</p>
+
+      <p>A beach like Sidi Bishr, for instance, used to have cabins. I have memories from when I was little the whole family, led by my late grandfather in the summer, going almost weekly to that cabin was a regular routine. Yeah, we'd walk; it wasn't far between Louran and Sidi Bishr. We'd go with the pots of food and the chairs, which were already there me, my aunts, and their kids.</p>
+
+      <p>In Louran now well, in the 2000s, the shape of the place changed a bit; it stopped being a beach because of the erosion, so they put those rocks there. Still, in the end, there were chairs to sit on, tiled roofs to shield you from the sun. It was for public use, and there were even tiny patches of grass decent enough, and of course you could see the sea.</p>
+
+      <p>You pass by now and you find a wall. Forget that take Gleem Bay. That tongue, that pier, wasn't it close? We used to go there; whoever wanted to fish would fish, whoever wanted to sit for a bit would sit. Now it costs money, and a lot of money.</p>
+
+      <p>You feel anger. You feel anger because you keep asking yourself every time you see this ugliness: who gave you the right to confiscate this space? Forget about memories and nostalgia that stuff doesn't even move me that much but in the end, even if I'm standing in the present: who gives you the right to take this space by force like that, put a gate and security guards on it, and turn it into a garage on the sea? Man, there are garages on the sea! Who gives you the right to do these things?</p>
+
+      <p>It makes you feel like this city is done. Finished. I caught myself once talking about the tsunami and... I found myself saying, "Honestly, I wish." I mean, people, I wish what even is this that we're seeing? Let these things drown; let the sea swallow it.</p>
+    </div>
   </div>
+
+  <script>
+    const audio = document.getElementById('player');
+    if ('mediaSession' in navigator) {
+      audio.addEventListener('play', () => {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'لؤي — Loay',
+          artist: 'Digging in the Water',
+          album: 'audio.ahmednagydraz.com'
+        });
+      });
+    }
+  </script>
 </body>
 </html>
