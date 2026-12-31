@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fares — Audio</title>
+  <title>فارس — Fares</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -12,33 +13,72 @@
       place-items: center;
       background: #111;
       color: #f5f5f5;
-      font-family: system-ui, sans-serif;
-      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px 16px;
     }
     .card {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       background: #1b1b1b;
       border: 1px solid #2d2d2d;
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px 20px;
+      text-align: center;
     }
     h1 {
-      margin: 0 0 16px;
-      font-size: 1.25rem;
+      margin: 0 0 4px;
+      font-size: 1.4rem;
       font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 16px;
+      color: #a8a8a8;
+      font-size: 0.95rem;
+      direction: ltr;
     }
     audio {
       width: 100%;
+      margin-bottom: 18px;
+    }
+    .transcript {
+      direction: ltr;
+      text-align: left;
+      background: #141414;
+      border: 1px solid #282828;
+      border-radius: 10px;
+      padding: 16px;
+      color: #e6e6e6;
+      font-size: 1rem;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Fares</h1>
-    <audio controls preload="metadata">
+    <h1>فارس</h1>
+    <p class="sub">Fares</p>
+
+    <audio id="player" controls preload="metadata">
       <source src="../Fares.mp3" type="audio/mpeg" />
     </audio>
+
+    <div class="transcript" lang="en">
+      I'm Fares, 18 years old, and I live here in Dekheila. When the decision came that they were going to remove Dekheila and all that, everyone got upset—that the sea is going to be turned into a port, and that way they're burying people. This is the only beach we had. We used to fish and go into the sea, and there's that soccer pitch where we'd play football when we were kids. We'd gather our friends, come here, hang out for a bit, and whoever wanted to would set up on the sand, sit, and have breakfast, you know? But when they say they're going to remove all of that, so many people are upset and affected by it. There’s also a beach stretching from Agami to 21 that's going to become part of a port too.
+    </div>
   </div>
+
+  <script>
+    const audio = document.getElementById('player');
+    if ('mediaSession' in navigator) {
+      audio.addEventListener('play', () => {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'فارس — Fares',
+          artist: 'Digging in the Water',
+          album: 'audio.ahmednagydraz.com'
+        });
+      });
+    }
+  </script>
 </body>
 </html>
